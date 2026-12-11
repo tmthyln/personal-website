@@ -116,6 +116,14 @@ div.custom-block > :not(:last-child) {
     color: var(--bulma-text);
 }
 
+// Footnote-style aside at the end of a card.
+.content .card-content p.card-note {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--bulma-text-weak);
+}
+
 .content .card {
     border: 1px solid var(--bulma-border-weak);
     box-shadow: none;
@@ -142,4 +150,13 @@ div.custom-block > :not(:last-child) {
 .content h2.home-heading {
     margin-top: 2.5em;
     margin-bottom: 1em;
+}
+.content h3.home-subheading {
+    margin-top: 1.5em;
+    margin-bottom: 0.75em;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--bulma-text-weak);
 }
