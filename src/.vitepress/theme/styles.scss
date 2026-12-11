@@ -1,8 +1,23 @@
 @use "sass:color";
 
+// Palette derived from the personal logo (src/public/personal.svg):
+//   logo blue  rgb(10%, 33%, 67%) = #1A54AB
+//   logo green rgb(10%, 66%, 35%) = #1AA859
+// Blue is the single interactive accent (primary + links); green is reserved
+// for "success"-type accents (e.g. the "New" tag). Neutral greys take the
+// logo blue's hue so the dark/light backgrounds feel related to the brand.
+$logo-blue: #1A54AB;
+$logo-green: #1AA859;
+
 // Path to Bulma's sass folder
 @use "bulma/sass" with (
-    $input-shadow: none
+    $input-shadow: none,
+    $scheme-h: 216,
+    $scheme-s: 16%,
+    $primary: $logo-blue,
+    $link: $logo-blue,
+    $info: color.adjust($logo-blue, $lightness: 14%),
+    $success: $logo-green,
 );
 
 @import "overrides.scss";

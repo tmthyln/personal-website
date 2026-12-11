@@ -46,3 +46,100 @@ div.custom-block > :not(:last-child) {
         margin-top: 1.5em;
     }
 }
+
+// ---------------------------------------------------------------------------
+// Brand accents (see styles.scss for the palette)
+// ---------------------------------------------------------------------------
+
+// Slightly brighter body copy in dark mode so content doesn't look dimmed.
+// Logo blue, lightened as needed for contrast against the current scheme.
+:root {
+    --brand-accent: hsl(var(--bulma-primary-h), var(--bulma-primary-s), var(--bulma-primary-on-scheme-l));
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bulma-text-l: 80%;
+    }
+}
+
+// Neutral navbar: the logo carries the brand colors; a thin accent rule
+// under the bar ties it to the page without a full-bleed color block.
+.site-navbar {
+    background-color: var(--bulma-scheme-main-bis);
+    border-bottom: 1px solid var(--bulma-border-weak);
+    box-shadow: inset 0 -2px 0 0 var(--brand-accent);
+
+    .site-name {
+        font-weight: 600;
+        color: var(--bulma-text-strong);
+    }
+
+    .navbar-dropdown {
+        border-top: 2px solid var(--brand-accent);
+        background-color: var(--bulma-scheme-main-bis);
+        border-left: 1px solid var(--bulma-border-weak);
+        border-right: 1px solid var(--bulma-border-weak);
+        border-bottom: 1px solid var(--bulma-border-weak);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Home page
+// ---------------------------------------------------------------------------
+
+.content .home-intro {
+    padding: 0.25rem 0 0.25rem 1.5rem;
+    border-left: 3px solid var(--brand-accent);
+
+    .home-intro-title {
+        font-size: 2.25rem;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 0.75rem;
+        color: var(--bulma-text-strong);
+    }
+
+    .home-intro-lead {
+        font-size: 1.15rem;
+        line-height: 1.65;
+        max-width: 48rem;
+        color: var(--bulma-text);
+    }
+}
+
+// Cards and list content share one text size/color so neither looks secondary.
+.content ul li,
+.content .card-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--bulma-text);
+}
+
+.content .card {
+    border: 1px solid var(--bulma-border-weak);
+    box-shadow: none;
+    height: 100%;
+    transition: border-color 0.15s ease;
+
+    &:hover {
+        border-color: var(--brand-accent);
+    }
+}
+
+// Heading permalink "#" markers: quiet until hovered.
+// (markdown-it-anchor wraps each heading + its link in span.is-align-items-self-start)
+.content span.is-align-items-self-start > a.is-link {
+    opacity: 0.35;
+    transition: opacity 0.15s ease;
+}
+.content span.is-align-items-self-start:hover > a.is-link,
+.content span.is-align-items-self-start > a.is-link:focus-visible {
+    opacity: 1;
+}
+
+// Home page section headings: plain <h2>s (no permalink anchors on the landing page).
+.content h2.home-heading {
+    margin-top: 2.5em;
+    margin-bottom: 1em;
+}

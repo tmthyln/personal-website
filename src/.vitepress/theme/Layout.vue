@@ -92,11 +92,11 @@ watch(
 
 <template>
   <div class="is-flex is-flex-direction-column" style="min-height: 100vh;">
-    <nav class="navbar is-primary is-transparent" role="navigation" aria-label="main navigation">
+    <nav class="navbar site-navbar" role="navigation" aria-label="main navigation">
       <div class="navbar-brand">
         <a class="navbar-item" href="/" @click="expandMenu = false">
           <img class="mr-2" src="/personal.svg" width="30" height="30" alt="Timothy Lin's logo">
-          <span>Timothy Lin</span>
+          <span class="site-name">Timothy Lin</span>
         </a>
 
         <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" @click="expandMenu = !expandMenu">
@@ -118,17 +118,17 @@ watch(
               Lists
             </p>
 
-            <div class="navbar-dropdown has-background-primary">
-              <a class="navbar-item has-text-dark" href="/lists/states" @click="expandMenu = false">
+            <div class="navbar-dropdown">
+              <a class="navbar-item" href="/lists/states" @click="expandMenu = false">
                 US States
               </a>
-              <a class="navbar-item has-text-dark" href="/lists/natparks" @click="expandMenu = false">
+              <a class="navbar-item" href="/lists/natparks" @click="expandMenu = false">
                 National Parks
               </a>
-              <a class="navbar-item has-text-dark" href="/lists/cities" @click="expandMenu = false">
+              <a class="navbar-item" href="/lists/cities" @click="expandMenu = false">
                 Cities
               </a>
-              <a class="navbar-item has-text-dark" href="/lists/beef" @click="expandMenu = false">
+              <a class="navbar-item" href="/lists/beef" @click="expandMenu = false">
                 Beef Noodles
               </a>
             </div>
@@ -139,9 +139,9 @@ watch(
               Places
             </p>
 
-            <div class="navbar-dropdown has-background-primary">
+            <div class="navbar-dropdown">
               <a v-for="place in placeLinks" :key="place.link" class="navbar-item" :href="place.link">
-                <div class="is-flex is-align-items-center has-text-dark">
+                <div class="is-flex is-align-items-center">
                   <FontAwesomeIcon class="icon mr-2 fa-xs" v-bind="place.icon"/>
                   <span>{{ place.text }}</span>
                 </div>
@@ -286,7 +286,7 @@ watch(
 
 .post-toc-level-2 {
   font-weight: 600;
-  color: #e67e22;
+  color: var(--bulma-link-text);
 }
 
 .post-toc-level-3 {
