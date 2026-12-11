@@ -4,6 +4,9 @@ import RecentPosts from './components/RecentPosts.vue';
 </script>
 
 <section class="home-intro mb-6">
+  <img class="home-intro-avatar" src="/avatar.webp" width="400" height="400"
+       alt="Timothy smiling in a selfie on a rocky coastline, with the sea behind him">
+  <div class="home-intro-text">
   <h1 class="home-intro-title">Hey there!</h1>
   <p class="home-intro-lead">
     I'm a computer science researcher in machine learning and research software engineer.
@@ -17,6 +20,7 @@ import RecentPosts from './components/RecentPosts.vue';
     <a href="/lists/cities">cities</a>, and
     <a href="/lists/beef">beef noodle spots</a>.
   </p>
+  </div>
 </section>
 
 <h2 class="home-heading">What I'm currently working on</h2>
