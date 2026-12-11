@@ -1,6 +1,6 @@
 
 <div class="is-flex is-flex-wrap-wrap is-align-items-baseline is-justify-content-space-between mb-6">
-  <h1>Fragments of Lint</h1>
+  <h1>Fragments of Lint Blog</h1>
   <a href="/tags">Browse by tag</a>
 </div>
 
