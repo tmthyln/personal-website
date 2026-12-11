@@ -2,32 +2,15 @@
 import {Content, useData} from "vitepress";
 import {computed, onMounted, ref, watch} from "vue";
 import {data as lastCopyrightYear} from './build-year.data.ts';
-import {faGithubSquare, faLinkedin, faSquareInstagram} from "@fortawesome/free-brands-svg-icons";
+import {faGithub, faInstagram, faLinkedin} from "@fortawesome/free-brands-svg-icons";
 import BlogPostTagBadge from "../../components/BlogPostTagBadge.vue";
 
 const expandMenu = ref(false);
 
-const placeLinks = [
-    {
-        text: 'GitHub',
-        link: 'https://github.com/tmthyln/',
-        icon: {
-            icon: faGithubSquare,
-        },
-    }, {
-        text: 'LinkedIn',
-        link: 'https://www.linkedin.com/in/tmthyln/',
-        icon: {
-            icon: faLinkedin,
-            style: 'color: #0077B5',
-        },
-    }, {
-        text: 'Instagram',
-        link: 'https://www.instagram.com/tmthyln/',
-        icon: {
-            icon: faSquareInstagram,
-        },
-    },
+const socialLinks = [
+    {text: 'GitHub', link: 'https://github.com/tmthyln/', icon: faGithub},
+    {text: 'LinkedIn', link: 'https://www.linkedin.com/in/tmthyln/', icon: faLinkedin},
+    {text: 'Instagram', link: 'https://www.instagram.com/tmthyln/', icon: faInstagram},
 ];
 
 const {page, frontmatter} = useData()
@@ -134,21 +117,16 @@ watch(
             </div>
           </div>
 
-          <div class="navbar-item has-dropdown is-hoverable">
-            <p class="navbar-link">
-              Places
-            </p>
+        </div>
 
-            <div class="navbar-dropdown">
-              <a v-for="place in placeLinks" :key="place.link" class="navbar-item" :href="place.link">
-                <div class="is-flex is-align-items-center">
-                  <FontAwesomeIcon class="icon mr-2 fa-xs" v-bind="place.icon"/>
-                  <span>{{ place.text }}</span>
-                </div>
-              </a>
-            </div>
-          </div>
-
+        <div class="navbar-end">
+          <a
+              v-for="social in socialLinks" :key="social.link"
+              class="navbar-item social-link" :href="social.link"
+              :aria-label="social.text" :title="social.text">
+            <FontAwesomeIcon :icon="social.icon" class="fa-lg"/>
+            <span class="is-hidden-desktop ml-2">{{ social.text }}</span>
+          </a>
         </div>
       </div>
     </nav>
@@ -193,7 +171,13 @@ watch(
 
     <footer class="footer mt-auto">
       <div class="content has-text-centered">
-        <p>
+        <p class="footer-links">
+          <a v-for="social in socialLinks" :key="social.link" :href="social.link">
+            <FontAwesomeIcon :icon="social.icon" class="mr-1"/>
+            {{ social.text }}
+          </a>
+        </p>
+        <p class="footer-copyright">
           © 2019-{{ lastCopyrightYear }} Timothy Lin.
         </p>
       </div>
@@ -206,6 +190,38 @@ watch(
 <style scoped>
 .footer {
   padding: 1.5rem 1.5rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.footer-links a {
+  color: var(--bulma-text);
+  transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+  color: var(--brand-accent);
+}
+
+.footer-copyright {
+  font-size: 0.85rem;
+  color: var(--bulma-text-weak);
+}
+
+.social-link {
+  color: var(--bulma-text-weak);
+  transition: color 0.15s ease;
+}
+
+.social-link:hover {
+  color: var(--brand-accent);
 }
 
 .post-description {
