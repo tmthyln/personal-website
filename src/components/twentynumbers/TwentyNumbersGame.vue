@@ -30,7 +30,7 @@ function resetGame() {
 }
 
 function placeNumber(index) {
-    if (currentIndex.value < goalSlots.value && isOrdered.value) {
+    if (currentIndex.value < goalSlots.value && isOrdered.value && canPlaceCurrent.value) {
         slots.value[index] = numbers.value[currentIndex.value]
         currentIndex.value += 1
     }
@@ -49,6 +49,25 @@ const isOrdered = computed(() => slots.value
         return runningCheck && prev < next
     }, true)
 )
+
+// The current number can only go in an empty slot between the nearest filled
+// slot holding a smaller number and the nearest filled slot holding a larger one.
+const canPlaceCurrent = computed(() => {
+    if (currentIndex.value >= goalSlots.value) return true
+    const current = numbers.value[currentIndex.value]
+    let low = -1
+    let high = slots.value.length
+    for (let i = 0; i < slots.value.length; i++) {
+        const slotted = slots.value[i]
+        if (!slotted) continue
+        if (slotted < current) low = i
+        else if (slotted > current && high === slots.value.length) high = i
+    }
+    for (let i = low + 1; i < high; i++) {
+        if (!slots.value[i]) return true
+    }
+    return false
+})
 </script>
 
 <template>
@@ -59,6 +78,9 @@ const isOrdered = computed(() => slots.value
         <div class="level-left">
           <span v-if="!isOrdered" class="has-text-danger">
             You've lost! Numbers are not in order.
+          </span>
+          <span v-else-if="!canPlaceCurrent" class="has-text-danger">
+            You've lost! There's no open slot that fits {{ numbers[currentIndex] }}.
           </span>
           <span v-else-if="currentIndex < goalSlots">
             Place the number {{ numbers[currentIndex] }} in an open slot.
